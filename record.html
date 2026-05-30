@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Make E-Waste Request</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      background: #f4f9fc;
+    }
+    .container {
+      max-width: 500px;
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin: auto;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Request Pickup</h2>
+    <form id="recordForm">
+      <label for="e_waste_id">E-Waste ID:</label>
+      <input type="text" id="e_waste_id" required>
+
+      <label for="center_id">Collection Center:</label>
+      <select id="center_id" required>
+        <option value="">Select Center</option>
+        <option value="center001">Center 1</option>
+        <option value="center002">Center 2</option>
+        <option value="center003">Center 3</option>
+        <option value="center004">Center 4</option>
+        <option value="center005">Center 5</option>
+      </select>
+
+      <button type="submit">Submit Request</button>
+    </form>
+    <p id="msg"></p>
+  </div>
+<!--
+  <script>
+    document.getElementById('recordForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const e_waste_id = document.getElementById('e_waste_id').value;
+      const center_id = document.getElementById('center_id').value;
+
+      fetch('http://localhost:3000/record/insert', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ e_waste_id, center_id })
+      })
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('msg').textContent = data.message;
+        document.getElementById('recordForm').reset();
+      })
+      .catch(err => {
+        document.getElementById('msg').textContent = 'Error submitting request';
+      });
+    });
+  </script>
+-->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Fetch values from localStorage
+    const ewasteId = localStorage.getItem('ewasteId');
+    const centerId = localStorage.getItem('centerId');
+
+    if (!ewasteId || !centerId) {
+      alert('Required data is missing. Please ensure ewasteId and centerId are stored in localStorage.');
+      return;
+    }
+
+    // Submit request automatically
+    async function submitRequest() {
+      try {
+        const response = await fetch('http://localhost:3000/api/requests', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ ewasteId, centerId }),
+        });
+
+        if (!response.ok) {
+          throw new Error(`Error: ${response.statusText}`);
+        }
+
+        const data = await response.json();
+        alert(`Request submitted successfully! Record ID: ${data.recordId}`);
+      } catch (err) {
+        console.error('Error submitting request:', err);
+        alert('Failed to submit the request');
+      }
+    }
+
+    // Automatically submit the request
+    submitRequest();
+  });
+</script>
+
+</body>
+</html>

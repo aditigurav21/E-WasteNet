@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login</title>
+  <!--<link rel="stylesheet" href="styles.css" />-->
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color:honeydew;
+      color: white;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      width: 350px;
+    }
+
+    h2 {
+      color: #057a12;
+      margin-bottom: 20px;
+    }
+
+    #loginOptions {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    #loginOptions button {
+      background: #31b237;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 15px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    #loginOptions button:hover {
+      background: #96e99a;
+      color: #057a12;
+      transform: scale(1.05);
+    }
+
+    p {
+      margin-top: 20px;
+      color: #333;
+    }
+
+    p a {
+      color: #057a12;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    p a:hover {
+      text-decoration: underline;
+    }
+
+    .container img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .footer-text {
+      margin-top: 30px;
+      font-size: 12px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Sign up</h2>
+    <div id="loginOptions">
+      <button type="button" onclick="location.href='user_signup.html'" aria-label="User Sign up">Signup as User</button>
+      <button type="button" onclick="location.href='collector_signup.html'" aria-label="Collection Center Sign up">Signup as Collection Center</button>
+    </div>
+    <p>Already have an account? <a href="login.html">Login here</a></p>
+    <p class="footer-text">&copy; 2025 E-Waste Management</p>
+  </div>
+  
+</body>
+</html>

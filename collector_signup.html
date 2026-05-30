@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .container {
+      max-width: 400px;
+      margin: 50px auto;
+      padding: 30px;
+      background-color: #f1f8e9;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #1b5e20;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #2e7d32;
+    }
+    .popup {
+      display: none;
+      text-align: center;
+      margin-top: 10px;
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Sign Up</h2>
+    <form id="signupForm">
+      <input type="text" id="Name" placeholder="Name" required />
+      <input type="text" id="address" placeholder="Address" required />
+      <input type="text" id="contact" placeholder="Contact Number" required />
+      <input type="email" id="email" placeholder="Email ID" required />
+      <input type="text" id="capacity" placeholder="Capacity" required />
+      <input type="text" id="newUsername" placeholder="Username" required />
+      <input type="password" id="newPassword" placeholder="Password" required />
+      <button type="submit">Sign Up</button>
+    </form>
+    <p>Already have an account? <a href="login.html">Login here</a></p>
+    <div id="popup" class="popup"></div>
+  </div>
+
+  <script>
+    document.getElementById("signupForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+  
+      const data = {
+        name: document.getElementById("Name").value,
+        address: document.getElementById("address").value,
+        contact: document.getElementById("contact").value,
+        email: document.getElementById("email").value,
+        capacity: document.getElementById("capacity").value,
+        username: document.getElementById("newUsername").value,
+        password: document.getElementById("newPassword").value
+      };
+  
+      fetch("http://localhost:3000/collection-center/signup", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+      })
+        .then(response => response.json())
+        .then(result => {
+          if (result.message === 'Collection center signup successful!') {
+            // Save centerId in localStorage silently
+            localStorage.setItem("centerId", result.centerId);
+            const popup = document.getElementById("popup");
+            popup.textContent = `✅ Account created! `;         //Your User ID: ${result.userId}
+            popup.style.display = "block";
+  
+            setTimeout(() => {
+              window.location.href = "login.html";
+            }, 3000);
+          } else {
+            alert("Signup failed: " + result.message);
+          }
+        })
+        .catch(error => {
+          console.error("Error:", error);
+          alert("Something went wrong!");
+        });
+    });
+  </script>
+  
+</body>
+</html>

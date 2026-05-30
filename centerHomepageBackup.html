@@ -1,0 +1,157 @@
+<!-- center-dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Collection Center</title>
+    <link rel="stylesheet" href="#" />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        background: #f0f0f0;
+      }
+
+      h1 {
+        text-align: center;
+        background-color: #2e7d2e;
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+      }
+      section {
+        background: #fff;
+        padding: 20px;
+        margin-top: 20px;
+        border-radius: 8px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: left;
+      }
+      select,
+      button {
+        padding: 6px 10px;
+        margin-right: 10px;
+      }
+      .status-btn {
+        cursor: pointer;
+        color: blue;
+        text-decoration: underline;
+      }
+      .status-btn:hover {
+        color: darkblue;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Welcome to Collection Center</h1>
+
+    <!-- View & Manage Requests -->
+    <section>
+      <h2>Pickup Requests</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Customer Name</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Weight</th>
+            <th>Pickup Date</th>
+            <th>Address</th>
+            <th>Status</th>
+           <!-- <th>Action</th> -->
+          </tr>
+        </thead>
+        <tbody id="requestTableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Analytics Summary -->
+    <section>
+      <h2>Summary</h2>
+      <p>Total Requests: <span id="totalRequests">0</span></p>
+      <p>Completed: <span id="completedCount">0</span></p>
+      <p>Pending: <span id="pendingCount">0</span></p>
+    </section>
+
+    <script>
+
+
+const requestTableBody = document.getElementById("requestTableBody");
+
+const centerId =  localStorage.getItem("centerId");
+//const apiUrl = `/api/requests/${centerId}`;
+console.log("centerid ",centerId); // Log this to confirm the URL is correct.
+
+// Fetch total requests before loading detailed requests
+if (centerId) {
+        fetch(`http://localhost:3000/center/${centerId}/total-requests`)
+          .then((res) => res.json())
+          .then((data) => {
+            document.getElementById("totalRequests").textContent = data.totalRequests;
+          })
+          .catch((err) => console.error("Error fetching total requests:", err));
+      } else {
+        console.error("No center ID found in localStorage.");
+      }
+      
+async function loadRequests(centerId) {
+  if (!centerId) {
+    console.error("Error: centerId is not defined or not found in localStorage.");
+    return;
+  }
+  try {
+    const response = await fetch(`http://localhost:3000/api/requests/${centerId}`)
+     //   .then(response => {
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+       // return response.json(); // Parse the JSON data from the response
+    //)
+    /*
+    .then(data => {
+        console.log('Requests loaded:', data);
+    })
+    .catch(error => {
+        console.error('Error loading requests:', error);
+    }
+        );
+    */
+        const requests = await response.json();
+        console.log('Requests loaded:', requests);
+
+
+        // Update the table with the request data
+        requestTableBody.innerHTML = requests.map(req => `
+          <tr>
+            <td>${req.First_Name} ${req.Last_Name}</td>
+            <td>${req.category}</td>
+            <td>${req.quantity}</td>
+            <td>${req.weight}</td>
+            <td>${new Date(req.pickuptime).toLocaleString()}</td>
+            <td>${req.Address}</td>
+            <td>${req.status}</td>
+          </tr>
+        `).join('');
+      } catch (error) {
+        console.error('Error loading requests:', error);
+      }
+      document.getElementById("totalRequests").textContent = requests.length;
+    }
+
+// Call the function on page load
+loadRequests(centerId);
+
+    </script>
+  </body>
+</html>

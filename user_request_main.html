@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Waste Submission - User</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f8f4;
+      padding: 20px;
+    }
+
+    h2 {
+      background-color: #2e7d32;
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    form {
+      background: white;
+      max-width: 500px;
+      margin: auto;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    select,
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 12px;
+      background-color: #2e7d32;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #1b5e20;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h2>Select E-Waste Details</h2>
+  <form id="EwasteForm">
+    <!-- Category with "Other" -->
+    <label for="category">Select Category:</label>
+    <select id="category" required>
+      <option value="">-- Select Category --</option>
+      <option value="Mobiles">Mobiles</option>
+      <option value="Computers">Computers</option>
+      <option value="Batteries">Batteries</option>
+      <option value="Home Appliances">Home Appliances</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <!-- Custom category input -->
+    <input
+      type="text"
+      id="customCategory"
+      placeholder="Enter custom category"
+      class="hidden"
+    />
+
+    <!-- Quantity -->
+    <label for="quantity">Quantity:</label>
+    <input type="number" id="quantity" placeholder="Enter quantity" required />
+
+    <!-- Weight -->
+    <label for="weight">Weight (in kg):</label>
+    <input type="number" id="weight" placeholder="Enter total weight" required />
+
+    <!-- Collection center -->
+    <label for="center">Select Collection Center:</label>
+    <select id="center" required>
+      <option value="">-- Select Center --</option>
+      <option value="GreenTech Center">GreenTech Center</option>
+      <option value="EcoDrop Hub">EcoDrop Hub</option>
+      <option value="RecycleZone">RecycleZone</option>
+      <option value="E-Saver Point">E-Saver Point</option>
+      <option value="Urban E-Hub">Urban E-Hub</option>
+    </select>
+
+    <!-- Date and time 
+    <label for="pickuptime">Pickup Date & Time:</label>
+    <input type="datetime-local" id="pickuptime" required />-->
+
+     <!-- Add the date and time picker here -->
+  <label for="pickuptime">Pickup Date & Time:</label>
+  <input type="datetime-local" id="pickuptime" required />
+
+    
+    <!-- Submit -->
+    <button type="submit">Submit Request</button>
+    <!-- Success message -->
+   <!-- <p id="successMessage" style="color: green; text-align: center; display: none;"></p>-->
+  </form>
+
+  <script>
+    const categoryDropdown = document.getElementById("category");
+    const customCategoryInput = document.getElementById("customCategory");
+
+    categoryDropdown.addEventListener("change", () => {
+      if (categoryDropdown.value === "Other") {
+        customCategoryInput.classList.remove("hidden");
+        customCategoryInput.required = true;
+      } else {
+        customCategoryInput.classList.add("hidden");
+        customCategoryInput.required = false;
+      }
+    });
+
+    document.getElementById("EwasteForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const eid = "E" + Math.floor(Math.random() * 100000); // Generate a unique ID
+      let category = categoryDropdown.value;
+      if (category === "Other") {
+        category = customCategoryInput.value.trim() || "Custom Category";
+      }
+
+      const quantity = document.getElementById("quantity").value;
+      const weight = document.getElementById("weight").value;
+      const center = document.getElementById("center").value;
+      const pickuptime = document.getElementById("pickuptime").value;
+      const data = { eid, category, quantity, weight, center, pickuptime };
+
+      fetch("http://localhost:3000/submit-ewaste", {
+     method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    credentials: "include", // Include cookies with request
+    body: JSON.stringify(data),
+  })
+    .then((res) => res.json())
+    .then((response) => {
+      const successMessage = document.getElementById("successMessage");
+      if (response.message === "E-Waste request submitted successfully!") { // Match this to server
+      successMessage.textContent = response.message;
+      successMessage.style.display = "block";
+    } else {
+      alert("Failed to submit the request. Please try again.");
+    }
+
+    })
+
+      // Redirect
+    //  window.location.href = "user-dashboard2.html";
+    .catch((err) => {
+      console.error("Error submitting e-waste request:", err);
+      alert("Failed to submit the request. Please try again.");
+    });
+    
+    
+
+    });
+  </script>
+</body>
+</html>
+
+
+<!-- Code from User request -->
+
+<!--
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Waste Submission - User</title>
+  <style>
+    /* Add your styles here */
+  </style>
+</head>
+<body>
+  <h2>Select E-Waste Details</h2>
+  <form id="EwasteForm">
+    <label for="category">Select Category:</label>
+    <select id="category" required>
+      <option value="">-- Select Category --</option>
+      <option value="Mobiles">Mobiles</option>
+      <option value="Computers">Computers</option>
+      <option value="Batteries">Batteries</option>
+      <option value="Home Appliances">Home Appliances</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <input type="text" id="customCategory" placeholder="Enter custom category" class="hidden" />
+
+    <label for="quantity">Quantity:</label>
+    <input type="number" id="quantity" placeholder="Enter quantity" required />
+
+    <label for="weight">Weight (in kg):</label>
+    <input type="number" id="weight" placeholder="Enter total weight" required />
+
+    <label for="center">Select Collection Center:</label>
+    <select id="center" required>
+      <option value="">-- Select Center --</option>
+      <option value="GreenTech Center">GreenTech Center</option>
+      <option value="EcoDrop Hub">EcoDrop Hub</option>
+      <option value="RecycleZone">RecycleZone</option>
+      <option value="E-Saver Point">E-Saver Point</option>
+      <option value="Urban E-Hub">Urban E-Hub</option>
+    </select>
+
+    <label for="pickuptime">Pickup Date & Time:</label>
+    <input type="datetime-local" id="pickuptime" required />
+
+    <button type="submit">Submit Request</button>
+    <p id="successMessage" style="color: green; display: none;"></p>
+  </form>
+
+  <script>
+    const form = document.getElementById("EwasteForm");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const eid = "E" + Math.floor(Math.random() * 100000);
+      let category = document.getElementById("category").value;
+
+      if (category === "Other") {
+        category = document.getElementById("customCategory").value || "Custom Category";
+      }
+
+      const data = {
+        eid,
+        category,
+        quantity: document.getElementById("quantity").value,
+        weight: document.getElementById("weight").value,
+        center: document.getElementById("center").value,
+        pickuptime: document.getElementById("pickuptime").value,
+      };
+
+      try {
+        const res = await fetch("http://localhost:3000/submit-ewaste", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify(data),
+        });
+
+        const response = await res.json();
+        if (res.ok) {
+          document.getElementById("successMessage").textContent = response.message;
+          document.getElementById("successMessage").style.display = "block";
+        } else {
+          alert(response.message);
+        }
+      } catch (error) {
+        console.error("Submission error:", error);
+        alert("An error occurred. Please try again.");
+      }
+    });
+  </script>
+</body>
+</html>
+-->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Dashboard - E-Waste Management</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f8f4;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      background-color: #2e7d32;
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-top: 30px;
+      color: #2e7d32;
+    }
+
+    section {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin: 20px auto;
+      max-width: 800px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      text-align: center;
+      padding: 12px;
+      border: 1px solid #ccc;
+    }
+
+    th {
+      background-color: #e0f2f1;
+    }
+
+    .status {
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .status.scheduled {
+      background-color: #c8e6c9;
+      color: #2e7d32;
+    }
+
+    #map {
+      height: 300px;
+      margin-top: 15px;
+      border-radius: 10px;
+    }
+
+    .center-card {
+      padding: 15px;
+      background-color: #f0f4f8;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome, User</h1>
+
+  <!-- Pickup Info -->
+  <section>
+    <h2>Your Pickup Details</h2>
+    <p><strong>Category:</strong> <span id="categoryDisplay"></span></p>
+    <p><strong>Quantity:</strong> <span id="quantityDisplay"></span></p>
+    <p><strong>Weight (kg):</strong> <span id="weightDisplay"></span></p>
+    <p><strong>Collection Center:</strong> <span id="centerDisplay"></span></p>
+    <p><strong>Pickup Date & Time:</strong> <span id="datetimeDisplay"></span></p>
+  </section>
+
+  <!-- Track Pickup Requests -->
+  <section>
+    <h2>Your Pickup Requests</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Item</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="pickup-requests-body"></tbody>
+    </table>
+  </section>
+
+  <!-- Selected Collection Center--> 
+  <section>
+    <h2>Selected Collection Center</h2>
+    <div id="centers-list"></div>
+    <div id="map"></div>
+  </section>
+
+  <script>
+    // Load pickup details
+
+    
+    const category = localStorage.getItem("selectedCategory") || "N/A";
+    const quantity = localStorage.getItem("selectedQuantity") || "N/A";
+    const weight = localStorage.getItem("selectedWeight") || "N/A";
+    const centerName = localStorage.getItem("selectedCenter") || "N/A";
+    const datetime = localStorage.getItem("selectedDateTime") || "N/A";
+
+    document.getElementById("categoryDisplay").textContent = category;
+    document.getElementById("quantityDisplay").textContent = quantity;
+    document.getElementById("weightDisplay").textContent= weight;
+    document.getElementById("centerDisplay").textContent = centerName;
+    document.getElementById("datetimeDisplay").textContent = new Date(datetime).toLocaleString();
+
+    // Load pickup request table
+    const requests = JSON.parse(localStorage.getItem("pickupRequests")) || [];
+    const tbody = document.getElementById("pickup-requests-body");
+    if(requests.length > 0){
+    requests.forEach((req) => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${req.date}</td>
+        <td>${req.item}</td>
+        <td><span class="status ${req.status.toLowerCase()}">${req.status}</span></td>
+      `;
+      tbody.appendChild(row);
+    });
+  }else {
+    const noDataRow = document.createElement("tr");
+    noDataRow.innerHTML = `
+      <td colspan="3">No pickup requests available</td>
+    `;
+    tbody.appendChild(noDataRow);
+  }
+
+  // Save new pickup request to localStorage and refresh table
+  const newRequest = {
+    date: new Date(datetime).toLocaleDateString(),
+    item: `${category} x${quantity}`,
+    status: "Scheduled"
+  };
+  requests.push(newRequest);
+  localStorage.setItem("pickupRequests", JSON.stringify(requests));
+
+
+/*
+     // Display the latest request in the table
+    const tbody = document.getElementById("latest-request");
+    const row = document.createElement("tr");
+
+    // Save pickup history
+    const existing = JSON.parse(localStorage.getItem("pickupRequests")) || [];
+      existing.push({
+        date: new Date(datetime).toLocaleDateString(),
+        item: `${category} x${quantity}`,
+        status: "Scheduled",
+      });
+      localStorage.setItem("pickupRequests", JSON.stringify(existing));
+
+      // Display the latest request in the table
+      const tbody = document.getElementById("latest-request");
+      tbody.innerHTML = ""; // Clear any previous entries
+      const row = document.createElement("tr");
+/*
+const requests = JSON.parse(localStorage.getItem("pickupRequests")) || [];
+const tbody = document.getElementById("pickup-requests-body");
+
+// Clear the table body first to ensure no duplicate entries
+tbody.innerHTML = "";
+
+if (requests.length > 0) {
+  const latestRequest = requests[requests.length - 1];  // Get the latest request
+  const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${new Date(datetime).toLocaleDateString()}</td>
+      <td>${category}</td>
+      <td>${quantity}</td>
+      <td>${weight} kg</td>
+      <td>${center}</td>
+      <td><span class="status scheduled">Scheduled</span></td>
+    `;
+
+    row.innerHTML = `
+    <td>${latestRequest.date}</td>
+    <td>${latestRequest.item}</td>
+    <td><span class="status ${latestRequest.status.toLowerCase()}">${latestRequest.status}</span></td>
+  `;
+
+    tbody.appendChild(row);
+}
+else {
+  const noDataRow = document.createElement("tr");
+  noDataRow.innerHTML = `
+    <td colspan="3">No pickup requests available</td>
+  `;
+  tbody.appendChild(noDataRow);
+}
+  */
+    // Collection Center Details
+    const centers = {
+      "GreenTech Center": {
+        address: "FC Road, Pune",
+        lat: 18.5286,
+        lng: 73.8452
+      },
+      "EcoDrop Hub": {
+        address: "MG Road, Pune",
+        lat: 18.5164,
+        lng: 73.8772
+      },
+      "RecycleZone": {
+        address: "Baner Road, Pune",
+        lat: 18.5590,
+        lng: 73.7898
+      },
+      "E-Saver Point": {
+        address: "Viman Nagar, Pune",
+        lat: 18.5679,
+        lng: 73.9126
+      },
+      "Urban E-Hub": {
+        address: "Kothrud, Pune",
+        lat: 18.5074,
+        lng: 73.8077
+      }
+    };
+
+    const selected = centers[centerName];
+    const listDiv = document.getElementById("centers-list");
+
+    if (selected) {
+      listDiv.innerHTML = `
+        <div class="center-card">
+          <h3>${centerName}</h3>
+          <p><strong>Address:</strong> ${selected.address}</p>
+          <p>Accepts: Mobiles, Computers, Batteries, Home Appliances</p>
+        </div>
+      `;
+    } else {
+      listDiv.textContent = "Selected center details not available.";
+    }
+
+    // Map initialization
+    const map = L.map("map").setView(
+      [selected?.lat || 18.5204, selected?.lng || 73.8567], 13
+    );
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+
+    if (selected) {
+      L.marker([selected.lat, selected.lng])
+        .addTo(map)
+        .bindPopup(`<b>${centerName}</b><br>${selected.address}`);
+    }
+  </script>
+</body>
+</html>

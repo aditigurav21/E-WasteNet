@@ -1,0 +1,352 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Waste Submission - User</title>
+  <style>
+
+    .navbar {
+      background-color: #2e7d32;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .nav-logo .logo-text {
+      color: white;
+      font-weight: bold;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+    }
+        .nav-left {
+      display: flex;
+      align-items: center;
+      color:white;
+      flex: 1;
+      gap:10px;
+      font-weight: bold;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+    }
+        .back-arrow {
+      color: white;
+      font-size: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .nav-menu a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+      font-size: 16px;
+    }
+
+    .nav-menu a:hover {
+      text-decoration: underline;
+      text-decoration-color: #a5d6a7;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f8f4;
+      padding: 20px;
+    }
+
+    h2 {
+      background-color: #2e7d32;
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    form {
+      background: white;
+      max-width: 500px;
+      margin: auto;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    select,
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 12px;
+      background-color: #2e7d32;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #1b5e20;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<nav class="navbar">
+  <div class="nav-left">
+    <a href="userhomepage.html" class="back-arrow" title="Go Back">←</a>
+    <span class="logo-text">Select E-Waste Details</span>
+  </div>
+  
+  <div class="nav-menu">
+    <a href="homepage.html">Home</a>
+    <a href="aboutus.html">About Us</a>
+    <a href="logout.html">Logout</a>
+    <a href="profilepage.html" title="Profile" class="profile-icon">👤</a>
+
+  </div>
+  </nav>
+<body>
+  
+  <form id="EwasteForm">
+    <!-- Category with "Other" -->
+    <label for="category">Select Category:</label>
+    <select id="category" required>
+      <option value="">-- Select Category --</option>
+      <option value="Mobiles">Mobiles</option>
+      <option value="Computers">Computers</option>
+      <option value="Batteries">Batteries</option>
+      <option value="Home Appliances">Home Appliances</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <!-- Custom category input -->
+    <input
+      type="text"
+      id="customCategory"
+      placeholder="Enter custom category"
+      class="hidden"
+    />
+
+    <!-- Quantity -->
+    <label for="quantity">Quantity:</label>
+    <input type="number" id="quantity" placeholder="Enter quantity" required />
+
+    <!-- Weight -->
+    <label for="weight">Weight (in kg):</label>
+    <input type="number" id="weight" placeholder="Enter total weight" required />
+
+    <!-- Collection center -->
+    <label for="center">Select Collection Center:</label>
+    <select id="center" required>
+      <option value="">-- Select Center --</option><!--
+      <option value="GreenTech Center">GreenTech Center</option>
+      <option value="EcoDrop Hub">EcoDrop Hub</option>
+      <option value="Recycle Zone">Recycle Zone</option>
+      <option value="E-Saver Point">E-Saver Point</option>
+      <option value="Urban E- Hub">Urban E- Hub</option>-->
+    </select>
+
+    <!-- Date and time -->
+    <label for="datetime">Pickup Date & Time:</label>
+    <input type="datetime-local" id="datetime" required />
+
+    
+    <!-- Submit -->
+    <button type="submit">Submit Request</button>
+  </form>
+
+  <script>
+/*
+// Assume `centers` is a map of center names to center IDs (replace with dynamic data if needed)
+const centers = {
+  "Urban E- Hub": "CC2570",
+  "E-Saver Point": "CC2677",
+  "EcoDrop Hub": "CC2727",
+  "GreenTech Center": "CC3875",
+  "Shahu Center": "CC6187",
+  "Recycle Zone": "CC7599",
+};
+     // Utility function for generating unique EIDs
+     function generateUniqueEID() {
+      return "E" + Math.floor(Math.random() * 100000);
+    }
+
+    // Save selected center details locally
+    function saveSelectedCenter(centerName) {
+      const centerId = centers[centerName];
+      if (centerId) {
+        localStorage.setItem("selectedCenterId", centerId);
+      } else {
+        console.error("Invalid center selected.");
+        localStorage.removeItem("selectedCenterId"); // Clear invalid data
+      }
+    }
+
+    // Attach event listener to handle center dropdown change
+document.getElementById("center").addEventListener("change", () => {
+  const centerName = document.getElementById("center").value;
+  saveSelectedCenter(centerName);
+});
+*/
+async function fetchCenters() {
+      try {
+        const response = await fetch('http://localhost:3000/api/collection-centers');
+        if (!response.ok) {
+          throw new Error('Failed to fetch collection centers');
+        }
+        const centers = await response.json();
+        populateCenterDropdown(centers);
+      } catch (err) {
+        console.error('Error fetching collection centersers:', err);
+        alert('Error loading collection centers. Please try again later.');
+      }
+    }
+
+    function populateCenterDropdown(centers) {
+      const centerDropdown = document.getElementById('center');
+      centerDropdown.innerHTML = '<option value="">-- Select Center --</option>';
+      centers.forEach((center) => {
+        const option = document.createElement('option');
+        option.value = center.centerId; // Matches your table schema
+      option.textContent = center.name; // Display the `name` field from your table
+      centerDropdown.appendChild(option);
+      });
+    }
+
+    document.getElementById('center').addEventListener('change', () => {
+      const centerDropdown = document.getElementById('center');
+      const selectedOption = centerDropdown.options[centerDropdown.selectedIndex];
+      const centerId = selectedOption.value;
+
+      if (centerId) {
+        localStorage.setItem('selectedCenterId', centerId);
+      } else {
+        console.error('Invalid center selected.');
+        localStorage.removeItem('selectedCenterId');
+      }
+    });
+
+    function generateUniqueEID() {
+      return "E" + Math.floor(Math.random() * 100000);
+    }
+
+    // Function to handle the category change and display custom input
+    function handleCategoryChange() {
+      const categoryDropdown = document.getElementById("category");
+      const customCategoryInput = document.getElementById("customCategory");
+      if (categoryDropdown.value === "Other") {
+        customCategoryInput.classList.remove("hidden");
+        customCategoryInput.required = true;
+      } else {
+        customCategoryInput.classList.add("hidden");
+        customCategoryInput.required = false;
+      }
+    }
+
+    // Attach event listener to handle category dropdown change
+    document.getElementById("category").addEventListener("change", handleCategoryChange);
+
+    // Attach event listener to handle form submission
+    document.getElementById("EwasteForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const categoryDropdown = document.getElementById("category");
+      const customCategoryInput = document.getElementById("customCategory");
+      let category = categoryDropdown.value;
+      if (category === "Other") {
+        category = customCategoryInput.value.trim() || "Custom Category";
+      }
+
+      const userId = localStorage.getItem("userId");
+      if (!userId) {
+        alert("User not logged in. Please log in first.");
+        window.location.href = "login.html";
+        return;
+      }
+
+      const eid = generateUniqueEID();
+      const quantity = document.getElementById("quantity").value;
+      const weight = document.getElementById("weight").value;
+      const center = document.getElementById("center").options[document.getElementById("center").selectedIndex].text;
+      const centerId = document.getElementById("center").value;
+      const datetime = document.getElementById("datetime").value;
+     // const centerId = localStorage.getItem("selectedCenterId");
+
+      if (!centerId) {
+        alert("Please select a valid collection center.");
+        return;
+      }
+      localStorage.setItem("eid", eid);
+      localStorage.setItem("selectedCategory", category);
+      localStorage.setItem("selectedQuantity", quantity);
+      localStorage.setItem("selectedWeight", weight);
+      localStorage.setItem("selectedCenter", center); // Store the center name here
+      localStorage.setItem("selectedCenterId", centerId); // Also store the centerId if needed
+      localStorage.setItem("selectedDateTime", datetime);
+
+
+      const data = {
+        eid,
+        UserId: userId,
+        category,
+        quantity,
+        weight,
+        center,
+        pickuptime: datetime,
+        centerId,
+      };
+
+      try {
+        const response = await fetch("http://localhost:3000/api/ewaste", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(data),
+        });
+
+        if (response.ok) {
+          alert("E-waste submission successful!");
+          setTimeout(() => {
+            window.location.href = "user_request2.html";
+          }, 3000);
+        } else {
+          const error = await response.json();
+          alert("Error: " + error.message);
+        }
+      } catch (err) {
+        console.error("Error submitting e-waste:", err);
+        alert("An error occurred. Please try again.");
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', fetchCenters);
+  </script>
+ 
+</body>
+</html>

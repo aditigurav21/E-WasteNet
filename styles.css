@@ -1,0 +1,113 @@
+
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f4f4f4;
+  }
+  
+  .logo {
+    width: 40px;
+    margin-right: 10px;
+  }
+  
+  .container {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+  }
+  
+  input {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  
+  button {
+    background: green;
+    color: white;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    border-radius: 5px;
+  }
+  
+  button:hover {
+    background: darkgreen;
+  }
+  
+  
+  .popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #4caf50;
+    color: white;
+    padding: 15px;
+    border-radius: 5px;
+    text-align: center;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+    font-size: 18px;
+    font-weight: bold;
+    min-width: 250px;
+    text-align: center;
+  }
+  
+
+  .popup.error {
+    background: #f44336;
+  }
+  
+  #loginMessage {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+  }
+  
+  /* ✅ Success message */
+  .success {
+    color: green;
+    background-color: #eaffea;
+  }
+  
+  /* ❌ Error message */
+  .error {
+    color: red;
+    background-color: #ffe6e6;
+  }
+
+  #loginOptions {
+    display: flex;
+    flex-direction: column; /* Stack the buttons vertically */
+    gap: 10px; /* Add vertical space between the buttons */
+    align-items: center; /* Center the buttons horizontally */
+  }
+  
+  #loginOptions button {
+    padding: 10px 20px; /* Add some padding for better appearance */
+    font-size: 16px; /* Adjust the font size */
+    cursor: pointer; /* Add a pointer cursor for better UX */
+    border: none;
+    background-color: green; /* Example button color */
+    color: white; /* Text color */
+    border-radius: 10px; /* Rounded corners */
+    width: 150px; /* Set a fixed width for consistency */
+  }
+  
+  #loginOptions button:hover {
+    background-color: darkgreen; /* Slightly darker color on hover */
+  }
+  

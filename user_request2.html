@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User Dashboard - E-Waste Management</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <style>
+
+    
+    .navbar {
+      background-color: #2e7d32;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .nav-logo .logo-text {
+      color: white;
+      font-weight: bold;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+    }
+        .nav-left {
+      display: flex;
+      align-items: center;
+      color:white;
+      flex: 1;
+      gap:10px;
+      font-weight: bold;
+      font-size: 20px;
+      letter-spacing: 0.5px;
+    }
+        .back-arrow {
+      color: white;
+      font-size: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .nav-menu a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+      font-size: 16px;
+    }
+
+    .nav-menu a:hover {
+      text-decoration: underline;
+      text-decoration-color: #a5d6a7;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f8f4;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      background-color: #2e7d32;
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-top: 30px;
+      color: #2e7d32;
+    }
+
+    section {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin: 20px auto;
+      max-width: 800px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      text-align: center;
+      padding: 12px;
+      border: 1px solid #ccc;
+    }
+
+    th {
+      background-color: #e0f2f1;
+    }
+
+    .status {
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .status.scheduled {
+      background-color: #c8e6c9;
+      color: #2e7d32;
+    }
+
+    #map {
+      height: 300px;
+      margin-top: 15px;
+      border-radius: 10px;
+    }
+
+    .center-card {
+      padding: 15px;
+      background-color: #f0f4f8;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+
+<nav class="navbar">
+  <div class="nav-left">
+    <a href="userhomepage.html" class="back-arrow" title="Go Back">←</a>
+    <span class="logo-text">WELCOME USER</span>
+  </div>
+  
+  <div class="nav-menu">
+    <a href="homepage.html">Home</a>
+    <a href="aboutus.html">About Us</a>
+    <a href="logout.html">Logout</a>
+    <a href="profilepage.html" title="Profile" class="profile-icon">👤</a>
+
+  </div>
+  </nav>
+<body>
+  
+
+  <!-- Pickup Info -->
+  <section>
+    <h2>Your Pickup Details</h2>
+    <p><strong>Category:</strong> <span id="categoryDisplay"></span></p>
+    <p><strong>Quantity:</strong> <span id="quantityDisplay"></span></p>
+    <p><strong>Weight (kg):</strong> <span id="weightDisplay"></span></p>
+    <p><strong>Collection Center:</strong> <span id="centerDisplay"></span></p>
+    <p><strong>Pickup Date & Time:</strong> <span id="datetimeDisplay"></span></p>
+  </section>
+
+  <!-- Track Pickup Requests -->
+  <section>
+    <h2>Your Pickup Requests</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Item</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="pickup-requests-body"></tbody>
+    </table>
+  </section>
+
+  <!-- Selected Collection Center--> 
+  <section>
+    <h2>Selected Collection Center</h2>
+    <div id="centers-list"></div>
+    <div id="map"></div>
+  </section>
+
+  <script>
+  let map; // Declare a global variable for the map instance 
+
+    // Load pickup request table
+function loadPickupRequests() {
+    const requests = JSON.parse(localStorage.getItem("pickupRequests")) || [];
+    const tbody = document.getElementById("pickup-requests-body");
+ /*   
+    if(requests.length > 0){
+    requests.forEach((req) => {
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${req.date}</td>
+        <td>${req.item}</td>
+        <td><span class="status ${req.status.toLowerCase()}">${req.status}</span></td>
+      `;
+      tbody.appendChild(row);
+    });
+  }else {
+    const noDataRow = document.createElement("tr");
+    noDataRow.innerHTML = `
+      <td colspan="3">No pickup requests available</td>
+    `;
+    tbody.appendChild(noDataRow);
+  }
+*/
+
+// Clear existing rows
+tbody.innerHTML = "";
+
+if (requests.length > 0) {
+  requests.forEach((req) => {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${req.date}</td>
+      <td>${req.item}</td>
+      <td><span class="status ${req.status.toLowerCase()}">${req.status}</span></td>
+    `;
+    tbody.appendChild(row);
+  });
+} else {
+  const noDataRow = document.createElement("tr");
+  noDataRow.innerHTML = `
+    <td colspan="3">No pickup requests available</td>
+  `;
+  tbody.appendChild(noDataRow);
+}
+}
+
+  // Save new pickup request to localStorage and refresh table
+  function saveNewRequest(category, quantity, datetime) {
+  const newRequest = {
+    date: new Date(datetime).toLocaleDateString(),
+    item: `${category} x${quantity}`,
+    status: "Scheduled"
+  };
+ // requests.push(newRequest);
+//  localStorage.setItem("pickupRequests", JSON.stringify(requests));
+  const existingRequests = JSON.parse(localStorage.getItem("pickupRequests")) || [];
+  existingRequests.push(newRequest);
+  localStorage.setItem("pickupRequests", JSON.stringify(existingRequests));
+}
+
+// Initialize or update the map
+    function initializeMap(centerName, selected) {
+      if (map) {
+        map.remove(); // Remove the existing map instance
+      }
+
+      map = L.map("map").setView([selected.lat, selected.lng], 13);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+
+      L.marker([selected.lat, selected.lng])
+        .addTo(map)
+        .bindPopup(`<b>${centerName}</b><br>${selected.address}`);
+    }
+
+
+ // Load pickup details 
+    const category = localStorage.getItem("selectedCategory") || "N/A";
+    const quantity = localStorage.getItem("selectedQuantity") || "N/A";
+    const weight = localStorage.getItem("selectedWeight") || "N/A";
+    const centerName = localStorage.getItem("selectedCenter") || "N/A";
+    const datetime = localStorage.getItem("selectedDateTime") || "N/A";
+
+    document.getElementById("categoryDisplay").textContent = category;
+    document.getElementById("quantityDisplay").textContent = quantity;
+    document.getElementById("weightDisplay").textContent= weight;
+    document.getElementById("centerDisplay").textContent = centerName;
+    document.getElementById("datetimeDisplay").textContent = new Date(datetime).toLocaleString();
+// Save the new request
+saveNewRequest(category, quantity, datetime);
+
+// Load the table with updated requests
+loadPickupRequests();
+
+    // Collection Center Details
+    const centers = {
+      "GreenTech Center": {
+        address: "FC Road, Pune",
+        lat: 18.5286,
+        lng: 73.8452
+      },
+      "EcoDrop Hub": {
+        address: "MG Road, Pune",
+        lat: 18.5164,
+        lng: 73.8772
+      },
+      "Recycle Zone": {
+        address: "Baner Road, Pune",
+        lat: 18.5590,
+        lng: 73.7898
+      },
+      "E-Saver Point": {
+        address: "Viman Nagar, Pune",
+        lat: 18.5679,
+        lng: 73.9126
+      },
+      "Urban E- Hub": {
+        address: "Kothrud, Pune",
+        lat: 18.5074,
+        lng: 73.8077
+      }
+    };
+
+    const selected = centers[centerName];
+    const listDiv = document.getElementById("centers-list");
+/*
+    if (selected) {
+      listDiv.innerHTML = `
+        <div class="center-card">
+          <h3>${centerName}</h3>
+          <p><strong>Address:</strong> ${selected.address}</p>
+          <p>Accepts: Mobiles, Computers, Batteries, Home Appliances</p>
+        </div>
+      `;
+    } else {
+      listDiv.textContent = "Selected center details not available.";
+    }
+
+    // Map initialization
+    const map = L.map("map").setView(
+      [selected?.lat || 18.5204, selected?.lng || 73.8567], 13
+    );
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+
+    if (selected) {
+      L.marker([selected.lat, selected.lng])
+        .addTo(map)
+        .bindPopup(`<b>${centerName}</b><br>${selected.address}`);
+    }
+  */
+
+  if (selected) {
+  //const mapDiv = document.getElementById("map");
+  listDiv.innerHTML = `
+    <div class="center-card">
+      <h3>${centerName}</h3>
+      <p><strong>Address:</strong> ${selected.address}</p>
+      <p>Accepts: Mobiles, Computers, Batteries, Home Appliances</p>
+    </div>
+  `;
+/*
+  // Initialize the map
+  const map = L.map(mapDiv).setView([selected.lat, selected.lng], 13);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+
+  L.marker([selected.lat, selected.lng])
+    .addTo(map)
+    .bindPopup(`<b>${centerName}</b><br>${selected.address}`);
+} else {
+  listDiv.textContent = "Selected center details not available.";
+}
+*/
+initializeMap(centerName, selected);
+    } else {
+      listDiv.textContent = "Selected center details not available.";
+    }
+
+     // Redirect to the User Homepage after 5 seconds
+    setTimeout(() => {
+      window.location.href = 'userhomepage.html';
+    }, 60000);
+  </script>
+</body>
+</html>

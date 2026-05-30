@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="styles2.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>E-WasteNet</title>
+  
+ 
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f0f5f1;
+      color: #2e2e2e;
+    }
+    .navbar {
+  background-color: #2e7d32;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.nav-logo .logo-text {
+  color: white;
+ 
+  
+  letter-spacing: 0.5px;
+ 
+}
+
+.nav-menu a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.nav-menu a:hover {
+  text-decoration: underline;
+  text-decoration-color: #a5d6a7;
+}
+.nav-left {
+  display: flex;
+  align-items: center;
+  color:white;
+  flex: 1;
+  gap:10px;
+  font-weight: bold;
+  font-size: 20px;
+  letter-spacing: 0.5px;
+}
+
+.back-arrow {
+  color: white;
+  font-size: 20px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+    header {
+      background-color: #1b5e20;
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 40px 20px;
+      background-color: #a5d6a7;
+    }
+
+    .images {
+      display: flex;
+      /*
+      flex-wrap: wrap;
+      justify-content: center;
+      */
+      align-items: center;
+      overflow: hidden;
+      padding: 20px;
+      background-color: #e8f5e9;
+      position: ralative;
+
+    }
+
+    .images img {
+      width: 1200px;
+      margin: 10px;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .why-join, .about-us, .cta, .testimonials, .contact {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .why-join h2, .about-us h2, .cta h2, .testimonials h2, .contact h2 {
+      margin-bottom: 30px;
+      color: #1b5e20;
+    }
+
+    .columns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 30px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .column {
+      flex: 1;
+      min-width: 250px;
+      background-color: #f1f8e9;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: #1b5e20;
+      color: white;
+    }
+
+    .cta {
+      background-color: #e8f5e9;
+    }
+
+    .cta button {
+      padding: 10px 20px;
+      background-color: #1b5e20;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .cta button:hover {
+      background-color: #2e7d32;
+    }
+
+    .testimonials {
+      background-color: #f1f8e9;
+    }
+
+    .testimonial {
+      max-width: 700px;
+      margin: 20px auto;
+      padding: 20px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .contact {
+      background-color: #ffffff;
+    }
+
+    .contact form {
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .contact input, .contact textarea, .contact button {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    .contact button {
+      background-color: #1b5e20;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .contact button:hover {
+      background-color: #2e7d32;
+    }
+  </style>
+
+</head>
+
+
+  <header>
+    <div class="logo-container">
+      <img src="logo.png" alt="Logo" class="logo" />
+     
+    </div>
+    <nav>
+      <a href="homepage.html">Home</a>
+      <a href="signup.html">Sign up</a>
+      <a href="login.html">Login</a>
+      <a href="aboutus.html">About Us</a>
+      <a href="awareness.html">Tips</a>
+
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Welcome to E-WasteNet</h2>
+    <p>Reduce, Reuse, Recycle – Let's manage e-waste responsibly!</p>
+  </section>
+
+  <section class="images">
+    <button class="scroll-btn left" onclick="scrollImages(-1)">&#8249;</button>
+    <div class="image-container">
+    <img src="collection e-waste2.jpg" alt="E-waste Collection">
+    <img src="e-waste sorting.jpg" alt="E-waste Sorting">
+    <img src="e-waste recyclying.jpg" alt="E-waste Recycling">
+    </div>
+    <button class="scroll-btn right" onclick="scrollImages(1)">&#8250;</button>
+  </section>
+
+  <script>
+    function scrollImages(direction) {
+      const container = document.querySelector('.image-container');
+      //const scrollAmount = 700; // Adjust as per image width
+      const imageWidth = container.offsetWidth; // Width of one full image
+      container.scrollBy({ left: direction * imageWidth , behavior: 'smooth' });
+    }
+  </script>
+  
+  
+  <section class="why-join" id="why-join">
+    <h2>Why Join Us?</h2>
+    <div class="columns">
+      <div class="column">
+        <h3>Eco-Friendly Impact</h3>
+        <p>Help reduce toxic waste and environmental damage by properly recycling and managing e-waste materials.</p>
+      </div>
+      <div class="column">
+        <h3>Community Participation</h3>
+        <p>Be a part of an active community that shares your passion for a sustainable and cleaner planet.</p>
+      </div>
+      <div class="column">
+        <h3>Awareness & Education</h3>
+        <p>Spread knowledge and encourage responsible electronic usage and disposal through our programs and workshops.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <h2>What Our Members Say</h2>
+    <div class="testimonial">
+      <p>"E-WasteNet has transformed how I think about electronic waste. It's amazing to be part of such an impactful community!"</p>
+      <p><strong>- Dhruv Sen</strong></p>
+    </div>
+    <div class="testimonial">
+      <p>"Their programs and workshops are incredibly informative. Highly recommend joining!"</p>
+      <p><strong>- Rashmi Shukla</strong></p>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Join the Movement</h2>
+    <p>Take a stand against e-waste. Join us today and make a difference.</p>
+    <button onclick="location.href='signup.html'">Sign Up Now</button>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 E-Waste Management. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

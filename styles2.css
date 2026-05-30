@@ -1,0 +1,98 @@
+
+.logo-container {
+    display: flex;
+    align-items: center;
+  }
+
+  .logo {
+    width: 40px;
+    margin-right: 10px;
+  }
+
+.images {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      width: 80vw; /* Full viewport width */
+      height: 70vh; /* Full viewport height */
+      padding: 20px;
+      background-color: #e8f5e9;
+      margin-left: 200px;
+      margin-right: 200px;
+    }
+    
+    .image-container {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory; /* Enables snapping */
+      scroll-behavior: smooth; /* Smooth scrolling */
+     /* gap: 10px;  Space between images */
+      width: 100%; /* Set width to limit the visible area */
+      height: 100%;
+      
+      /*padding: 10px;*/
+    }
+    
+    .image-container img {
+      /*width: 1200px;*/
+      height: 100%;
+      object-fit: cover;
+      /*border-radius: 10px;*/
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .scroll-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(0, 0, 0, 0.5);
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      font-size: 24px;
+      border-radius: 50%;
+      z-index: 1;
+    }
+    
+    .scroll-btn.left {
+      left: 10px;
+    }
+    
+    .scroll-btn.right {
+      right: 10px;
+    }
+    
+    .scroll-btn:hover {
+      background-color: rgba(0, 0, 0, 0.8);
+    }
+  
+    .container{
+  
+      width:1200px;
+      display:flex;
+      
+      justify-content: center;
+      align-items: center;
+      
+    }
+    nav {
+      display: flex;
+      gap: 2px;
+    }
+  
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 10px;
+    }
+  
+    nav a:hover {
+      text-decoration: underline;
+    } 
+    

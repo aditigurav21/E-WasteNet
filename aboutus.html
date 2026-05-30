@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <!--<link rel="stylesheet" href="styles2.css"> -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <style>
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            width: 40px;
+            margin-right: 10px;
+        }
+
+        nav {
+            display: flex;
+            gap: 2px;
+            }
+  
+        nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        padding: 10px;
+        }
+    
+        nav a:hover {
+        text-decoration: underline;
+                    } 
+                    
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        header {
+            background-color: #1b5e20;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #1b5e20;
+            color: white;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .about-us {
+            text-align: center;
+        }
+        .about-us h2 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        .about-us p {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+
+        .info-box .icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            color: #0056b3;
+        }
+
+        .slogan {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+        .slogan img {
+            max-width: 45%;
+            border-radius: 10px;
+        }
+        .slogan h1 {
+            font-size: 4em;
+            color: #000000;
+            flex: 1;
+            padding-right: 20px;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 20px;
+            align-items: stretch; /* Ensures all boxes stretch to the same height */
+            
+        }
+       
+        .info-box {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin: 20px 0;
+            flex: 1; /* Ensures equal width and height */
+            display: flex;
+            flex-direction: column; /* Ensures consistent layout for content */
+            text-align: left;
+        }
+        .info-box ul {
+            list-style: none;
+            padding: 0;
+        }
+        .info-box ul li {
+            margin-bottom: 10px;
+        }
+        .info-box h3 {
+            color: #0056b3;
+            margin-bottom: 15px;
+        }
+        @media (max-width: 768px) {
+            .slogan {
+                flex-direction: column;
+                text-align: center;
+            }
+            .slogan img {
+                max-width: 80%;
+                margin-bottom: 20px;
+            }
+            .info-row {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo-container">
+          <img src="logo.png" alt="Logo" class="logo" />
+          <h1>About Us</h1>
+        </div>
+        <nav>
+          <a href="homepage.html">Home</a>
+          <a href="signup.html">Signup</a>
+          <a href="login.html">Login</a>
+        </nav>
+      </header>
+    
+    
+
+
+    <div class="container">
+        <section class="about-us" id="about">
+            <div class="slogan">
+                <h1>"Building a Cleaner, Greener Future Together"</h1>
+                <img src="aboutus.png" alt="Eco-friendly image">
+            </div>
+           
+        <!--
+            <div class="info-box mission-statement">
+                <h3>Mission Statement</h3>
+                <p>
+                    We are committed to reducing the environmental impact of electronic waste through responsible recycling and sustainable practices. Our mission is to educate, empower, and engage individuals and communities to make eco-conscious decisions for a cleaner future.
+                </p>
+            </div>
+
+            <div class="info-box core-values">
+                <h3>Core Values</h3>
+                <ul>
+                    <li><strong>Sustainability:</strong> Encouraging the reuse and recycling of electronics to conserve natural resources.</li>
+                    <li><strong>Community:</strong> Building a network of environmentally-conscious individuals and organizations.</li>
+                    <li><strong>Innovation:</strong> Utilizing advanced recycling technologies for efficient e-waste management.</li>
+                    <li><strong>Education:</strong> Spreading awareness about the importance of responsible electronic disposal.</li>
+                </ul>
+            </div>
+
+            <div class="info-box what-we-do">
+                <h3>What We Do</h3>
+                <ul>
+                    <li><strong>E-Waste Collection Programs:</strong> Partner with local communities and organizations to set up e-waste collection points and provide accessible drop-off locations for old electronics.</li>
+                    <li><strong>Recycling and Refurbishing:</strong> Recycle electronic components to minimize landfill waste and refurbish usable electronics to donate to underprivileged communities.</li>
+                    <li><strong>Workshops and Seminars:</strong> Conduct educational events about e-waste management and offer guidance on sustainable practices for individuals and businesses.</li>
+                </ul>
+            </div>
+
+            <div class="info-box our-impact">
+                <h3>Our Impact</h3>
+                <ul>
+                    <li><strong>Reduced Landfill Waste:</strong> Successfully diverted tons of e-waste from landfills, reducing toxic pollutants.</li>
+                    <li><strong>Energy Conservation:</strong> Saved significant energy by recycling materials like aluminum, copper, and plastic.</li>
+                    <li><strong>Community Support:</strong> Provided refurbished electronics to schools, NGOs, and low-income families.</li>
+                </ul>
+            </div>
+        -->
+
+        
+        <div class="info-row">
+            <div class="info-box mission-statement">
+                <h3>Mission Statement </h3>
+                <p>
+                    We are committed to reducing the environmental impact of electronic waste through responsible recycling and sustainable practices. Our mission is to educate, empower, and engage individuals and communities to make eco-conscious decisions for a cleaner future.
+                </p>
+            </div>
+
+            <div class="info-box core-values">
+                <h3>Core Values </h3>
+                <ul>
+                    <li><strong>Sustainability:</strong> Encouraging the reuse and recycling of electronics to conserve natural resources.</li>
+                    <li><strong>Community:</strong> Building a network of environmentally-conscious individuals and organizations.</li>
+                    <li><strong>Innovation:</strong> Utilizing advanced recycling technologies for efficient e-waste management.</li>
+                    <li><strong>Education:</strong> Spreading awareness about the importance of responsible electronic disposal.</li>
+                </ul>
+            </div>
+
+            <div class="info-box what-we-do">
+                <h3>What We Do </h3>
+                <ul>
+                    <li><strong>E-Waste Collection Programs:</strong> Partner with local communities and organizations to set up e-waste collection points and provide accessible drop-off locations for old electronics.</li>
+                    <li><strong>Recycling and Refurbishing:</strong> Recycle electronic components to minimize landfill waste and refurbish usable electronics to donate to underprivileged communities.</li>
+                    <li><strong>Workshops and Seminars:</strong> Conduct educational events about e-waste management and offer guidance on sustainable practices for individuals and businesses.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="info-row">
+            <div class="info-box our-impact">
+                <h3>Our Impact</h3>
+                <ul>
+                    <li><strong>Reduced Landfill Waste:</strong> Successfully diverted tons of e-waste from landfills, reducing toxic pollutants.</li>
+                    <li><strong>Energy Conservation:</strong> Saved significant energy by recycling materials like aluminum, copper, and plastic.</li>
+                    <li><strong>Community Support:</strong> Provided refurbished electronics to schools, NGOs, and low-income families.</li>
+                </ul>
+            </div>
+        </div>
+        
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 E-Waste Management. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

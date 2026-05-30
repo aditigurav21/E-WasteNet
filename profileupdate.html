@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Update Profile</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f0f0;
+        padding: 30px;
+      }
+      .navbar {
+  background-color: #2e7d32;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.nav-logo .logo-text {
+  color: white;
+ 
+  
+  letter-spacing: 0.5px;
+ 
+}
+
+.nav-menu a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.nav-menu a:hover {
+  text-decoration: underline;
+  text-decoration-color: #a5d6a7;
+}
+.nav-left {
+  display: flex;
+  align-items: center;
+  color:white;
+  flex: 1;
+  gap:10px;
+  font-weight: bold;
+  font-size: 20px;
+  letter-spacing: 0.5px;
+}
+
+.back-arrow {
+  color: white;
+  font-size: 20px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+      .update-container {
+        max-width: 600px;
+        background-color: #fff;
+        margin: auto;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+      }
+
+      label {
+        font-weight: bold;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0 20px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+
+      button {
+        width: 100%;
+        background-color: #2e7d2e;
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      button:hover {
+        background-color: #2e7d2e;
+      }
+
+      .back-link {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .back-link a {
+        text-decoration: none;
+        color: #333;
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .back-link a:hover {
+        color: #000;
+      }
+    </style>
+  </head>
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="javascript:history.back()" class="back-arrow" title="Go Back">←</a>
+      <span class="logo-text">Update Profile</span>
+    </div>
+    
+      <div class="nav-logo">
+        
+      </div>
+      <div class="nav-menu">
+        <a href="homepage.html">Home</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="logout.html">Logout</a>
+        <a href="profilepage.html" title="Profile" class="profile-icon">👤</a>
+       
+      </div>
+    </nav>
+  <body>
+    <div class="profile-container">
+       
+      
+        <form id="update-form">
+          <div class="profile-item">
+            <label>Username:</label>
+            <input type="text" id="username" name="username" readonly />
+          </div>
+          <div class="profile-item">
+            <label>Password:</label>
+            <input type="password" id="password" name="password" />
+          </div>
+          <div class="profile-item">
+            <label>First Name:</label>
+            <input type="text" id="first_name" name="first_name" />
+          </div>
+          <div class="profile-item">
+            <label>Last Name:</label>
+            <input type="text" id="last_name" name="last_name" />
+          </div>
+          <div class="profile-item">
+            <label>Email:</label>
+            <input type="email" id="email" name="email" />
+          </div>
+          <div class="profile-item">
+            <label>Contact No:</label>
+            <input type="text" id="contact" name="contact" />
+          </div>
+          <div class="profile-item">
+            <label>Address:</label>
+            <input type="text" id="address" name="address" />
+          </div>
+      
+          <div class="update-link">
+            <button type="submit">Update Profile</button>
+          </div>
+        </form>
+      </div>
+    <script>
+      const userId = localStorage.getItem('userId');
+
+// Fetch and populate user data
+if (userId) {
+  fetch(`http://localhost:3000/api/user/${userId}`)
+    .then((response) => response.json())
+    .then((data) => {
+      document.getElementById('username').value = data.Username || '';
+      document.getElementById('password').value = data.Password || '';
+      document.getElementById('first_name').value = data.First_Name || '';
+      document.getElementById('last_name').value = data.Last_Name || '';
+      document.getElementById('email').value = data.Email || '';
+      document.getElementById('contact').value = data.Contact || '';
+      document.getElementById('address').value = data.Address || '';
+    })
+    .catch((error) => console.error('Error:', error));
+} else {
+  alert('UserId not found in localStorage');
+}
+
+// Handle form submission
+document.getElementById('update-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+
+  const updatedData = {
+    userId,
+    password: document.getElementById('password').value,
+    firstName: document.getElementById('first_name').value,
+    lastName: document.getElementById('last_name').value,
+    email: document.getElementById('email').value,
+    contact: document.getElementById('contact').value,
+    address: document.getElementById('address').value,
+  };
+
+  fetch('http://localhost:3000/api/user/update', {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(updatedData),
+  })
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error('Failed to update profile');
+      }
+      return response.json();
+    })
+    .then((data) => {
+      alert('Profile updated successfully');
+      setTimeout(() => {
+            window.location.href = "profilepage.html";
+          }, 3000);
+    })
+    .catch((error) => console.error('Error:', error));
+});
+    </script>
+  </body>
+</html>

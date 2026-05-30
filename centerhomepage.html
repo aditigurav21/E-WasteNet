@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Collection Center</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        background: #f0f0f0;
+      }
+
+      .navbar {
+  background-color: #2e7d32;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.nav-logo .logo-text {
+  color: white;
+ 
+  
+  letter-spacing: 0.5px;
+ 
+}
+
+.nav-menu a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.nav-menu a:hover {
+  text-decoration: underline;
+  text-decoration-color: #a5d6a7;
+}
+.nav-left {
+  display: flex;
+  align-items: center;
+  color:white;
+  flex: 1;
+  gap:10px;
+  font-weight: bold;
+  font-size: 20px;
+  letter-spacing: 0.5px;
+}
+
+.back-arrow {
+  color: white;
+  font-size: 20px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+      h1 {
+        text-align: center;
+        background-color: #2e7d2e;
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+      }
+      section {
+        background: #fff;
+        padding: 20px;
+        margin-top: 20px;
+        border-radius: 8px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: left;
+      }
+      select,
+      button {
+        padding: 6px 10px;
+        margin-right: 10px;
+      }
+      .status-btn {
+        cursor: pointer;
+        color: blue;
+        text-decoration: underline;
+      }
+      .status-btn:hover {
+        color: darkblue;
+      }
+
+      .close-center-btn {
+      background-color: #d32f2f;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .close-center-btn:hover {
+      background-color: #b71c1c;
+    }
+
+    </style>
+  </head>
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="javascript:history.back()" class="back-arrow" title="Go Back">←</a>
+      <span class="logo-text">Welcome to Collection Center</span>
+    </div>
+    
+      <div class="nav-logo">
+        
+      </div>
+      <div class="nav-menu">
+        <a href="homepage.html">Home</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="logout.html">Logout</a>
+        <a href="centerprofilepage.html" title="Profile" class="profile-icon">👤</a>
+       
+      </div>
+    </nav>
+  <body>
+    
+
+    <!-- View & Manage Requests -->
+    <section>
+      <h2>Pickup Requests</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Customer Name</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Weight</th>
+            <th>Pickup Date</th>
+            <th>Address</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="requestTableBody"></tbody>
+      </table>
+    </section>
+
+     <!-- Close Center Button -->
+     <section>
+      <button class="close-center-btn" onclick="closeCenter()">Close Center</button>
+    </section>
+
+    <script>
+      const requestTableBody = document.getElementById("requestTableBody");
+      const centerId = localStorage.getItem("centerId");
+
+      async function loadRequests(centerId) {
+        if (!centerId) {
+          console.error("Error: centerId is not defined or not found in localStorage.");
+          return;
+        }
+
+        try {
+          const response = await fetch(`http://localhost:3000/api/requests/${centerId}`);
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+
+          const requests = await response.json();
+
+          requestTableBody.innerHTML = requests
+            .map(
+              (req) => `
+                <tr>
+                  <td>${req.First_Name} ${req.Last_Name}</td>
+                  <td>${req.category}</td>
+                  <td>${req.quantity}</td>
+                  <td>${req.weight}</td>
+                  <td>${new Date(req.pickuptime).toLocaleString()}</td>
+                  <td>${req.Address}</td>
+                  <td>${req.status}</td>
+                  <td>
+                     <select class="status-select" data-record-id="${req.recordId}">
+              <option value="scheduled" ${req.status === "scheduled" ? "selected" : ""}>Scheduled</option>
+              <option value="picked-up" ${req.status === "picked-up" ? "selected" : ""}>Picked-up</option>
+              <option value="processing" ${req.status === "processing" ? "selected" : ""}>Processing</option>
+              <option value="recycled" ${req.status === "recycled" ? "selected" : ""}>Recycled</option>
+            </select>
+                    <button class="status-btn" onclick="updateStatus('${req.recordId}')">Update</button>
+                  </td>
+                </tr>
+              `
+            )
+            .join("");
+        } catch (error) {
+          console.error("Error loading requests:", error);
+        }
+      }
+
+      async function updateStatus(recordId) {
+        const selectElement = document.querySelector(`.status-select[data-record-id="${recordId}"]`);
+        const newStatus = selectElement.value;
+
+        try {
+          const response = await fetch(`http://localhost:3000/api/requests/${recordId}/status`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ status: newStatus }),
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+
+          alert("Status updated successfully!");
+          loadRequests(centerId); // Refresh the table after updating
+        } catch (error) {
+          console.error("Error updating status:", error);
+        }
+      }
+
+      async function closeCenter() {
+    const closingCenterId = localStorage.getItem("centerId");
+    if (!closingCenterId) {
+      alert("No center ID found in local storage.");
+      return;
+    }
+
+    if (!confirm("Are you sure you want to close this center? This action is irreversible.")) return;
+
+    try {
+      const response = await fetch("http://localhost:3000/api/close-center", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ closingCenterId }),
+      });
+
+      const result = await response.json();
+      if (response.ok) {
+        alert(result.message);
+        // optionally clear local storage and redirect
+        localStorage.removeItem("centerId");
+        window.location.href = "/logout.html"; 
+      } else {
+        alert("Error: " + result.message);
+      }
+    } catch (error) {
+      console.error("Error closing center:", error);
+    }
+  }
+
+      // Load requests on page load
+      loadRequests(centerId);
+    </script>
+  </body>
+</html>

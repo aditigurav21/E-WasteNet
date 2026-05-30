@@ -1,0 +1,132 @@
+/*
+    // Assume `centers` is a map of center names to center IDs (replace with dynamic data if needed)
+const centers = {
+  "Urban E- Hub": "CC2570",
+  "E- Saver Point": "CC2677",
+  "EcoDrop Hub": "CC2727",
+  "GreenTech Center": "CC3875",
+  "Shahu Center": "CC6187",
+  "Recycle Zone": "CC7599",
+};
+
+    const categoryDropdown = document.getElementById("category");
+    const customCategoryInput = document.getElementById("customCategory");
+
+    categoryDropdown.addEventListener("change", () => {
+      if (categoryDropdown.value === "Other") {
+        customCategoryInput.classList.remove("hidden");
+        customCategoryInput.required = true;
+      } else {
+        customCategoryInput.classList.add("hidden");
+        customCategoryInput.required = false;
+      }
+    });
+
+   // document.getElementById("EwasteForm").addEventListener("submit", function (e) {
+  //    e.preventDefault();
+  document.getElementById("EwasteForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+      let category = categoryDropdown.value;
+      if (category === "Other") {
+        category = customCategoryInput.value.trim() || "Custom Category";
+      }
+
+      const userId = localStorage.getItem("userId");
+      if (!userId) {
+        alert("User not logged in. Please log in first.");
+        window.location.href = "login.html";
+        return;
+      }
+      const eid = "E" + Math.floor(Math.random() * 100000);   //Generating unique eid
+
+      // Save selected center details locally
+function saveSelectedCenter(centerName) {
+  const centerId = centers[centerName];
+  if (centerId) {
+    localStorage.setItem("selectedCenterId", centerId);
+  //  localStorage.setItem("selectedCenterName", centerName);
+  } else {
+    console.error("Invalid center selected.");
+  }
+}
+// Attach event listener to the dropdown
+document.getElementById("center").addEventListener("change", () => {
+  const centerName = document.getElementById("center").value;
+  saveSelectedCenter(centerName);
+});
+
+  // Handle the dropdown selection
+  function handleCenterSelection() {
+      const centerName = document.getElementById("collectionCenter").value;
+      if (centerName) {
+        saveSelectedCenter(centerName);
+      } else {
+        console.error("No center selected.");
+      }
+    }
+      const quantity = document.getElementById("quantity").value;
+      const weight = document.getElementById("weight").value;
+      const center = document.getElementById("center").value;
+      const datetime = document.getElementById("datetime").value;
+      const centerId = localStorage.getItem("selectedCenterId");
+
+      if (!centerId) {
+    alert("Please select a valid collection center.");
+    return;
+  }
+      // Save to localStorage
+      localStorage.setItem("selectedCategory", category);
+      localStorage.setItem("selectedQuantity", quantity);
+      localStorage.setItem("selectedWeight", weight);
+      localStorage.setItem("selectedCenter", center);
+      localStorage.setItem("selectedDateTime", datetime);
+/*
+      // Save pickup history
+      const existing = JSON.parse(localStorage.getItem("pickupRequests")) || [];
+      existing.push({
+        date: new Date(datetime).toLocaleDateString(),
+        item: `${category} x${quantity}`,
+        status: "Scheduled"
+      });
+      localStorage.setItem("pickupRequests", JSON.stringify(existing));
+
+  */  
+/*
+const data = {
+        eid,
+        UserId: userId,
+        category,
+        quantity,
+        weight,
+        center,
+        pickuptime: datetime,
+        centerId, 
+      };
+
+      try {
+        const response = await fetch("http://localhost:3000/api/ewaste", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(data),
+        });
+
+        if (response.ok) {
+          alert("E-waste submission successful!");
+
+          setTimeout(() => {
+             // Redirect
+          window.location.href = "user_request2.html";
+            }, 3000);
+            
+        } else {
+          const error = await response.json();
+          alert("Error: " + error.message);
+        }
+      } catch (err) {
+        console.error("Error submitting e-waste:", err);
+        alert("An error occurred. Please try again.");
+      }
+    });
+    */

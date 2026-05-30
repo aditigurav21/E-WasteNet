@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Homepage - E-Waste Management</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #eef2f3;
+        padding: 20px;
+      }
+      .navbar {
+  background-color: #2e7d32;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.nav-logo .logo-text {
+  color: white;
+ 
+  
+  letter-spacing: 0.5px;
+ 
+}
+
+.nav-menu a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.nav-menu a:hover {
+  text-decoration: underline;
+  text-decoration-color: #a5d6a7;
+}
+.nav-left {
+  display: flex;
+  align-items: center;
+  color:white;
+  flex: 1;
+  gap:10px;
+  font-weight: bold;
+  font-size: 20px;
+  letter-spacing: 0.5px;
+}
+
+.back-arrow {
+  color: white;
+  font-size: 20px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+      h1 {
+        text-align: center;
+        color: #ffffff;
+        background-color: #2e7d32;
+        border-radius: 10px;
+        padding: 20px;
+      }
+
+      .dashboard {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        margin-top: 40px;
+        flex-wrap: wrap;
+      }
+      .card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  width: 250px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: transform 0.3s ease;
+  text-decoration: none; /* Removes underline */
+  color: inherit; /* Inherits color styling */
+  display: block; /* Makes the entire card clickable */
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card i {
+  font-size: 40px;
+  color: #4caf50;
+  margin-bottom: 10px;
+}
+
+.card p {
+  margin: 0;
+  font-weight: bold;
+}
+
+
+      .info-section {
+        margin-top: 60px;
+        padding: 20px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .info-section h2 {
+        color: #4caf50;
+      }
+
+      .info-section p {
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="javascript:history.back()" class="back-arrow" title="Go Back">←</a>
+      <span class="logo-text">Welcome User</span>
+    </div>
+    
+      <div class="nav-logo">
+        
+      </div>
+      <div class="nav-menu">
+        <a href="homepage.html">Home</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="logout.html">Logout</a>
+        <a href="profilepage.html" title="Profile" class="profile-icon">👤</a>
+       
+      </div>
+    </nav>
+  <body>
+   
+
+    <div class="dashboard">
+        <a href="user_request.html" class="card">
+            <i class="fas fa-recycle"></i>
+            <p>Request E-Waste Pickup</p>
+          </a>
+          <a href="profilepage.html" class="card">
+            <i class="fas fa-user-edit"></i>
+            <p>Update Profile</p>
+          </a>
+          
+          <a href="history.html" class="card">
+            <i class="fas fa-history"></i>
+            <p>View Pickup History</p>
+          </a>
+          
+          <a href="awareness.html" class="card">
+            <i class="fas fa-bullhorn"></i>
+            <p>Awareness & Tips</p>
+          </a>          
+    </div>
+
+    <div class="info-section">
+      <h2>Why E-Waste Management Matters</h2>
+      <p>
+        Electronic waste contains harmful materials that can be dangerous to the
+        environment if not disposed of properly. By participating in our
+        program, you're helping to reduce pollution, conserve resources, and
+        support a cleaner planet.
+      </p>
+      <p>
+        Use the dashboard above to easily schedule pickups, manage your profile,
+        and stay informed about sustainable practices.
+      </p>
+    </div>
+  </body>
+</html>
